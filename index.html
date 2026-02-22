@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Sites | Professional Websites for Local Businesses</title>
+  <meta name="description" content="We build fast, beautiful websites for local businesses. No hassle, no jargon — just a site that brings you customers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #6C3CE0;
+      --primary-dark: #5A2DC5;
+      --primary-light: #8B5CF6;
+      --accent: #00D4AA;
+      --accent-dark: #00B892;
+      --dark: #0F1629;
+      --dark-mid: #1A2240;
+      --gray: #6B7294;
+      --light: #F5F7FF;
+      --white: #fff;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 1px 20px rgba(0,0,0,0.06);
+      padding: 0.8rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo {
+      font-size: 1.5rem; font-weight: 900; color: var(--dark);
+    }
+    .logo span { color: var(--primary); }
+    nav a.cta-nav {
+      background: var(--primary); color: var(--white);
+      padding: 0.6rem 1.4rem; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    nav a.cta-nav:hover { background: var(--primary-dark); }
+
+    /* HERO */
+    .hero {
+      padding: 9rem 2rem 6rem;
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-mid) 50%, #2D1B69 100%);
+      color: var(--white);
+      text-align: center;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--white));
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(108, 60, 224, 0.3);
+      border: 1px solid rgba(108, 60, 224, 0.5);
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.03em;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.5vw, 4rem);
+      font-weight: 900;
+      margin-bottom: 1.2rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), #00F0C0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      opacity: 0.8;
+      line-height: 1.7;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--dark);
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 1rem 2.5rem;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 212, 170, 0.3);
+    }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .section-tag {
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--gray);
+      margin-bottom: 3rem;
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* PROBLEM SECTION */
+    .problem-section { background: var(--light); }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .problem-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid #E5E7F0;
+    }
+    .problem-card .icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .problem-card h3 { font-size: 1.1rem; margin-bottom: 0.4rem; color: var(--dark); }
+    .problem-card p { color: var(--gray); font-size: 0.95rem; }
+
+    /* SERVICES */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--white);
+      border: 2px solid #E5E7F0;
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .service-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+    .service-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .service-card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--dark); }
+    .service-card p { color: var(--gray); font-size: 0.95rem; }
+
+    /* HOW IT WORKS */
+    .how-section { background: var(--light); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 55px; height: 55px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: var(--white);
+      font-weight: 800; font-size: 1.3rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 15px rgba(108, 60, 224, 0.3);
+    }
+    .steps h3 { margin-bottom: 0.4rem; color: var(--dark); }
+    .steps p { color: var(--gray); font-size: 0.95rem; }
+
+    /* PRICING */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .price-card {
+      background: var(--white);
+      border: 2px solid #E5E7F0;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .price-card:hover { transform: translateY(-3px); }
+    .price-card.featured {
+      border-color: var(--primary);
+      box-shadow: 0 8px 30px rgba(108, 60, 224, 0.12);
+      position: relative;
+    }
+    .price-card.featured::before {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--primary);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      letter-spacing: 0.05em;
+    }
+    .price-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--dark); }
+    .price-card .price {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+    .price-card .price-sub {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+    }
+    .price-card ul {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 1.5rem;
+    }
+    .price-card ul li {
+      padding: 0.4rem 0;
+      font-size: 0.95rem;
+      color: var(--gray);
+    }
+    .price-card ul li::before {
+      content: '✓ ';
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .price-card .price-btn {
+      display: inline-block;
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+    .price-card .price-btn:hover { background: var(--primary-dark); }
+
+    /* CTA SECTION */
+    .cta-section {
+      background: linear-gradient(135deg, var(--dark) 0%, #2D1B69 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+    .cta-section h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.02em;
+    }
+    .cta-section p {
+      font-size: 1.1rem;
+      opacity: 0.8;
+      margin-bottom: 2rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--dark);
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 1rem 2.5rem;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 212, 170, 0.3);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--dark);
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+    }
+
+    /* MOBILE */
+    @media (max-width: 600px) {
+      nav { padding: 0.6rem 1rem; }
+      .logo { font-size: 1.2rem; }
+      .hero { padding: 7rem 1.5rem 4rem; }
+      section { padding: 3.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Nova<span>Sites</span></div>
+    <a href="mailto:jacob@novasites.net" class="cta-nav">Get Started</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">🚀 Websites for Local Businesses</div>
+    <h1>Your Business Deserves<br><span>a Website That Works</span></h1>
+    <p>We build professional, mobile-friendly websites for local businesses. No tech jargon, no runaround — just a clean site that brings you customers.</p>
+    <a href="mailto:jacob@novasites.net" class="hero-cta">Get Your Free Website Preview →</a>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section class="problem-section">
+    <div class="container">
+      <div class="section-tag">The Problem</div>
+      <h2 class="section-title">No Website = Invisible</h2>
+      <p class="section-sub">97% of customers search online before visiting a local business. If you don't have a website, you're losing them to competitors who do.</p>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="icon">🔍</div>
+          <h3>Customers Can't Find You</h3>
+          <p>No website means you don't show up when people search for your services online.</p>
+        </div>
+        <div class="problem-card">
+          <div class="icon">🤷</div>
+          <h3>No Credibility</h3>
+          <p>A business without a website feels sketchy to modern consumers. First impressions matter.</p>
+        </div>
+        <div class="problem-card">
+          <div class="icon">💸</div>
+          <h3>Leaving Money on the Table</h3>
+          <p>Every day without a website is another day customers are choosing your competitors instead.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET -->
+  <section>
+    <div class="container">
+      <div class="section-tag">What You Get</div>
+      <h2 class="section-title">Everything Your Business Needs Online</h2>
+      <p class="section-sub">A complete, professional web presence — built fast, priced right.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">📱</div>
+          <h3>Mobile-Friendly Design</h3>
+          <p>Looks great on phones, tablets, and desktops. Because that's where your customers are.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⚡</div>
+          <h3>Lightning Fast</h3>
+          <p>No bloated page builders. Your site loads instantly — Google loves that.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>Custom to Your Brand</h3>
+          <p>Not a cookie-cutter template. Designed around your business, your style, your vibe.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔍</div>
+          <h3>SEO Built In</h3>
+          <p>Optimized so you actually show up when people search for what you offer.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📞</div>
+          <h3>Click-to-Call & Text</h3>
+          <p>One tap and customers are calling you. No friction between interest and action.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🛠️</div>
+          <h3>We Handle Everything</h3>
+          <p>Hosting, updates, changes — you run your business, we run your site.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="container">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title">Live in 48 Hours</h2>
+      <p class="section-sub">We make it ridiculously simple.</p>
+      <div class="steps">
+        <div>
+          <div class="step-num">1</div>
+          <h3>We Build It</h3>
+          <p>We research your business and create a custom website — no work needed from you.</p>
+        </div>
+        <div>
+          <div class="step-num">2</div>
+          <h3>You Preview It</h3>
+          <p>We send you a live preview. Want changes? We'll make them. Love it? We go live.</p>
+        </div>
+        <div>
+          <div class="step-num">3</div>
+          <h3>Customers Find You</h3>
+          <p>Your site goes live and starts working for you 24/7 — bringing in calls and customers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section>
+    <div class="container">
+      <div class="section-tag">Pricing</div>
+      <h2 class="section-title">Simple, Honest Pricing</h2>
+      <p class="section-sub">No contracts. No hidden fees. Cancel anytime.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Starter</h3>
+          <div class="price">$150</div>
+          <div class="price-sub">one-time setup</div>
+          <ul>
+            <li>Custom single-page website</li>
+            <li>Mobile-friendly design</li>
+            <li>SEO optimization</li>
+            <li>Click-to-call buttons</li>
+            <li>1 round of revisions</li>
+          </ul>
+          <a href="mailto:jacob@novasites.net?subject=Interested in Starter plan" class="price-btn">Get Started</a>
+        </div>
+        <div class="price-card featured">
+          <h3>Growth</h3>
+          <div class="price">$75<span style="font-size:1rem;font-weight:500;color:var(--gray);">/mo</span></div>
+          <div class="price-sub">everything included</div>
+          <ul>
+            <li>Custom multi-page website</li>
+            <li>Hosting & domain included</li>
+            <li>Unlimited updates & changes</li>
+            <li>Google Business optimization</li>
+            <li>Monthly performance report</li>
+            <li>Priority support</li>
+          </ul>
+          <a href="mailto:jacob@novasites.net?subject=Interested in Growth plan" class="price-btn">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta-section">
+    <h2>Let's Get You Online</h2>
+    <p>We'll build you a free preview — no commitment, no credit card. See your site before you pay a dime.</p>
+    <a href="mailto:jacob@novasites.net?subject=I want a free website preview" class="cta-btn">Get My Free Preview →</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Nova Sites · Professional websites for local businesses</p>
+  </footer>
+
+</body>
+</html>
